@@ -482,8 +482,25 @@
           </div>
           <div id="step2DarkTip" style="display: none; background: rgba(0,208,255,0.08); border-left: 3px solid var(--acc); padding: 8px 12px; font-size: 0.82rem; margin-top: 10px; border-radius: 0 6px 6px 0; text-align: left;">
             • Use a <strong>USB Data cable</strong> (not charge-only).<br>
-            • Green data line connected to <strong>D4</strong>.<br>
-            • Red 5V and Black/White GND connected firmly.
+            • Green data line connected to the selected data pin (default <strong>D4</strong>).<br>
+            • Red 5V and Black/White GND connected firmly.<br>
+            • Disconnect power before changing wiring. D3, D4, and D8 affect ESP8266 boot; incorrect wiring can prevent startup.
+            <div class="form-group" style="margin-top: 12px;">
+              <label for="dataPinSelect">LED data pin (match the green wire):</label>
+              <select id="dataPinSelect" class="form-select">
+                <option value="D0">D0 (GPIO16)</option>
+                <option value="D1">D1 (GPIO5)</option>
+                <option value="D2">D2 (GPIO4)</option>
+                <option value="D3">D3 (GPIO0)</option>
+                <option value="D4" selected>D4 (GPIO2, default)</option>
+                <option value="D5">D5 (GPIO14)</option>
+                <option value="D6">D6 (GPIO12)</option>
+                <option value="D7">D7 (GPIO13)</option>
+                <option value="D8">D8 (GPIO15)</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-blue btn-sm" id="setDataPinBtn">Set data pin</button>
+            <div id="dataPinStatus" role="status" aria-live="polite" style="margin-top: 8px;"></div>
           </div>
         </div>
 
@@ -608,7 +625,7 @@
       </div>
       <div class="faq-item">
         <div class="faq-q">Which pin does the LED display wire connect to?</div>
-        <div class="faq-a">Green (Data) connects to <strong>D4</strong>, Red connects to <strong>5V</strong>, and Black/White connects to <strong>GND</strong>.</div>
+        <div class="faq-a">Green (Data) connects to <strong>D4</strong> by default; change the data pin under “Screen is dark” if your green wire uses another pin. Red connects to <strong>5V</strong>, and Black/White connects to <strong>GND</strong>.</div>
       </div>
       <div style="text-align: right; margin-top: 14px;">
         <button class="btn btn-secondary btn-sm" id="closeHelpBtn2">Close</button>
@@ -739,11 +756,15 @@
     }
 
     async function sendCmd(cmd) {
-      if (!port || !port.writable) return;
+      if (!port || !port.writable) return false;
       const enc = new TextEncoder();
       const w = port.writable.getWriter();
-      await w.write(enc.encode(cmd + "\n"));
-      w.releaseLock();
+      try {
+        await w.write(enc.encode(cmd + "\n"));
+        return true;
+      } finally {
+        w.releaseLock();
+      }
     }
 
     async function readSerialLoop() {
@@ -821,6 +842,25 @@
       sendCmd('bright 40');
       sendCmd('on');
       sendCmd('text HELLO FERRYLIGHT');
+    });
+    document.getElementById('setDataPinBtn').addEventListener('click', async (event) => {
+      const button = event.currentTarget;
+      const status = document.getElementById('dataPinStatus');
+      const pin = document.getElementById('dataPinSelect').value;
+      button.disabled = true;
+      status.textContent = 'Connecting to the display...';
+      try {
+        if (!await ensureSerialConnected() || !await sendCmd(`pin ${pin}`)) {
+          status.textContent = 'Could not connect to the display. Check the USB cable and select the device, then try again.';
+          return;
+        }
+        status.textContent = `Sent the ${pin} command. Press Test Again to check the display. The firmware must support the pin command.`;
+      } catch (error) {
+        console.error('Could not send LED data pin:', error);
+        status.textContent = 'Could not send the data pin command. Check the USB connection and try again.';
+      } finally {
+        button.disabled = false;
+      }
     });
 
     // Step 3 Actions

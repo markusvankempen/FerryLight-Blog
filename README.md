@@ -6,6 +6,8 @@ Documentation, presentation, podcast, and media for **[FerryLight](https://ferry
 
 🌐 **Live app:** [ferrylight.online](https://ferrylight.online) · 📖 **Read online:** [markusvankempen.github.io/FerryLight-Blog](https://markusvankempen.github.io/FerryLight-Blog/) · 💻 **Source code:** [FerryLight](https://github.com/markusvankempen/FerryLight)
 
+💡 **Setting up a display?** Use the [FerryLight web flasher and setup guide](https://markusvankempen.github.io/FerryLight-Blog/flash/) to install the firmware, check the screen orientation, and connect to Wi-Fi from your browser.
+
 ---
 
 ## What is FerryLight?
@@ -20,6 +22,7 @@ Perfect if you're searching for: *Englishtown ferry status*, *Jersey Cove ferry 
 
 | Resource | Description |
 |----------|-------------|
+| [FerryLight web flasher](https://markusvankempen.github.io/FerryLight-Blog/flash/) | **Display setup** — browser-based firmware installation, screen checks, and Wi-Fi setup |
 | [ferrylight-blog.md](ferrylight-blog.md) | **Full system briefing** — architecture, AIS data flow, PWA, LED display, Alexa skill, shop, notifications |
 | [ferrylight-presentation.html](ferrylight-presentation.html) | **Reveal.js slide deck** — great for demos, talks, and community meetings (arrow keys to navigate) |
 | [assets/FerryLightDeepDivePodcastWithMarkusv1.mp3](assets/FerryLightDeepDivePodcastWithMarkusv1.mp3) | **Podcast** — deep dive with the creator |
