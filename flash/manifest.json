@@ -1,12 +1,12 @@
 {
   "name": "FerryLight LED Display",
-  "version": "0.3.29",
+  "version": "0.3.30",
   "new_install_prompt_erase": false,
   "builds": [
     {
       "chipFamily": "ESP8266",
       "parts": [
-        { "path": "firmware.bin", "offset": 0 }
+        { "path": "../firmware/esp8266/latest/firmware.bin", "offset": 0 }
       ]
     }
   ]

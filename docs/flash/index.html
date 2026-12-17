@@ -358,7 +358,7 @@
     <div class="app-header">
       <div class="app-brand">
         <h1>FerryLight Setup</h1>
-        <span class="badge" id="verBadge">v0.3.29</span>
+        <span class="badge" id="verBadge">v0.3.30</span>
       </div>
       <button class="app-help-btn" id="helpModalBtn">
         <span>❓</span> Help &amp; Tips
@@ -420,9 +420,10 @@
             <label style="font-size: 0.8rem; color: var(--mut); display: block; margin-bottom: 4px;">Firmware Release:</label>
             <select id="verSelect" class="form-select" style="margin-bottom: 8px;">
               <optgroup label="Latest / Recommended">
-                <option value="latest" selected>v0.3.29 (Latest — Recommended)</option>
+                <option value="latest" selected>v0.3.30 (Latest — Recommended)</option>
               </optgroup>
               <optgroup label="Recent Releases">
+                <option value="v0.3.30">v0.3.30 — Clock and night-mode fixes</option>
                 <option value="v0.3.29">v0.3.29 — Default Wi-Fi, thin font &amp; 180° rotation</option>
                 <option value="v0.3.28">v0.3.28 — Zero-leak preview &amp; alerts</option>
                 <option value="v0.3.27">v0.3.27</option>
@@ -679,7 +680,7 @@
     function updateInstaller() {
       const ver = verSelect.value;
       const isLatest = (ver === 'latest');
-      const verTag = isLatest ? 'v0.3.29' : ver;
+      const verTag = isLatest ? 'v0.3.30' : ver;
       const binRel = isLatest 
         ? '../firmware/esp8266/latest/firmware.bin'
         : `../firmware/esp8266/${ver}/firmware.bin`;
